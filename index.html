@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glow & Co.</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Kendi stillerimiz -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOAST -->
+  <div class="toast-custom" id="toast">
+    <i class="bi bi-bag-check-fill"></i>
+    <span id="toast-msg">Ürün sepete eklendi!</span>
+  </div>
+
+  <!-- ARAMA -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-overlay-inner">
+      <div class="search-input-row">
+        <i class="bi bi-search"></i>
+        <input type="text" id="searchInput" placeholder="Ürün ara..." autocomplete="off" />
+        <button class="search-close" id="searchClose"><i class="bi bi-x"></i></button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- MOBİL MENÜ -->
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="close-nav" id="closeNav"><i class="bi bi-x"></i></button>
+    <a href="#kategoriler" onclick="closeMobileNav()">Kategoriler</a>
+    <a href="#urunler"     onclick="closeMobileNav()">Ürünler</a>
+    <a href="#hakkimizda" onclick="closeMobileNav()">Hakkımızda</a>
+    <a href="#iletisim"   onclick="closeMobileNav()">İletişim</a>
+  </nav>
+
+  <!-- NAVBAR -->
+  <header id="navbar">
+    <div class="nav-logo">Glow<span>&</span>Co.</div>
+    <ul class="nav-links">
+      <li><a href="#kategoriler">Kategoriler</a></li>
+      <li><a href="#urunler">Ürünler</a></li>
+      <li><a href="#hakkimizda">Hakkımızda</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="icon-link search-btn" id="searchToggle" title="Ara"><i class="bi bi-search"></i></button>
+      <a href="favoriler.html" class="icon-link" title="Favorilerim">
+        <i class="bi bi-heart"></i>
+        <span class="icon-badge js-fav-count">0</span>
+      </a>
+      <a href="sepet.html" class="icon-link" title="Sepetim">
+        <i class="bi bi-bag"></i>
+        <span class="icon-badge js-cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger"><i class="bi bi-list"></i></button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- HERO                                        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Yaz 2026 Koleksiyonu</p>
+      <h1 class="hero-title">Senin<br><em>Tarzın</em><br>Konuşsun</h1>
+      <p class="hero-sub">Modern giyim ve özgün aksesuarları tek çatı altında toplayan butik deneyimi.</p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="#urunler"    class="btn-primary-luma">Koleksiyonu Keşfet <i class="bi bi-arrow-right"></i></a>
+        <a href="#hakkimizda" class="btn-outline-luma">Biz Kimiz?</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Kaydır
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Yeni Sezon</span><span class="dot">•</span>
+      <span>Sınırlı Stok</span><span class="dot">•</span>
+      <span>Ücretsiz Kargo</span><span class="dot">•</span>
+      <span>Özgün Tasarım</span><span class="dot">•</span>
+      <span>%0 Komisyon</span><span class="dot">•</span>
+      <span>Yeni Sezon</span><span class="dot">•</span>
+      <span>Sınırlı Stok</span><span class="dot">•</span>
+      <span>Ücretsiz Kargo</span><span class="dot">•</span>
+      <span>Özgün Tasarım</span><span class="dot">•</span>
+      <span>%0 Komisyon</span><span class="dot">•</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- KATEGORİLER                                 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="kategoriler">
+    <div class="container-fluid px-4 mb-4">
+      <div class="row align-items-end">
+        <div class="col">
+          <p class="section-label reveal">Koleksiyonlar</p>
+          <h2 class="section-title reveal reveal-delay-1">Kategori<br>Seç</h2>
+        </div>
+        <div class="col-auto">
+          <a href="#urunler" class="btn-outline-luma reveal">Tümünü Gör <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="cat-grid reveal">
+      <div class="cat-card" onclick="goToCategory('giyim')">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Giyim" />
+        <div class="cat-card-body">
+          <span class="cat-tag">3 Ürün</span>
+          <span class="cat-name">Giyim</span>
+        </div>
+        <div class="cat-arrow"><i class="bi bi-arrow-right"></i></div>
+      </div>
+      <div class="cat-card" onclick="goToCategory('canta')">
+        <img src="https://images.unsplash.com/photo-1597633125184-9fd7e54f0ff7?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Çanta" />
+        <div class="cat-card-body">
+          <span class="cat-tag">2 Ürün</span>
+          <span class="cat-name">Çanta</span>
+        </div>
+        <div class="cat-arrow"><i class="bi bi-arrow-right"></i></div>
+      </div>
+      <div class="cat-card" onclick="goToCategory('aksesuar')">
+        <img src="https://images.unsplash.com/photo-1659708701940-e60893ef03d0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Aksesuar" />
+        <div class="cat-card-body">
+          <span class="cat-tag">3 Ürün</span>
+          <span class="cat-name">Aksesuar</span>
+        </div>
+        <div class="cat-arrow"><i class="bi bi-arrow-right"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- ÜRÜNLER                                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="urunler">
+    <div class="container-fluid px-4">
+      <div class="row align-items-end mb-4">
+        <div class="col">
+          <p class="section-label reveal">Öne Çıkanlar</p>
+          <h2 class="section-title reveal reveal-delay-1">Yeni<br>Gelenler</h2>
+        </div>
+      </div>
+
+      <!-- Filtre Çubuğu -->
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">Tümü</button>
+        <button class="filter-btn" data-filter="giyim">Giyim</button>
+        <button class="filter-btn" data-filter="canta">Çanta</button>
+        <button class="filter-btn" data-filter="aksesuar">Aksesuar</button>
+        <button class="filter-btn" data-filter="indirim">İndirimli</button>
+      </div>
+
+      <!-- Ürün Grid -->
+      <div class="product-grid" id="productGrid">
+
+        <div class="product-card reveal" data-cat="giyim" data-id="p1">
+          <div class="product-img-wrap">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMvtp3FhxP9_4bzTj763GBGvUc6DKXMgt41tDqQOunU-zyk7xpjelxQax-&s=10" alt="Oversize Keten Gömlek" />
+            <span class="product-badge">Yeni</span>
+            <div class="product-actions">
+              <button class="action-btn" title="Favorilere ekle" onclick="toggleFavorite(this.closest('.product-card'))"><i class="bi bi-heart"></i></button>
+              <button class="action-btn wide" onclick="addToCart(this.closest('.product-card'))">Sepete Ekle</button>
+              <button class="action-btn" title="Hızlı Görüntüle"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-stars">★★★★★</div>
+            <p class="product-name">Oversize Keten Gömlek</p>
+            <div class="product-meta">
+              <span class="product-price">₺649</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal reveal-delay-1" data-cat="canta indirim" data-id="p2">
+          <div class="product-img-wrap">
+            <img src="https://static.ticimax.cloud/cdn-cgi/image/width=-,quality=85/52168/uploads/urunresimleri/buyuk/siyah-rhan-deri-mini-canta-2-38e7.png" alt="Mini Deri Çanta" />
+            <span class="product-badge" style="background:var(--black)">%30</span>
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleFavorite(this.closest('.product-card'))"><i class="bi bi-heart"></i></button>
+              <button class="action-btn wide" onclick="addToCart(this.closest('.product-card'))">Sepete Ekle</button>
+              <button class="action-btn"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-stars">★★★★☆</div>
+            <p class="product-name">Mini Deri Çanta</p>
+            <div class="product-meta">
+              <div>
+                <span class="product-price-old">₺1.290</span>
+                <span class="product-price" style="color:var(--pink)">₺899</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal reveal-delay-2" data-cat="aksesuar" data-id="p3">
+          <div class="product-img-wrap">
+            <img src="https://www.enginkuyumculuk.com/14k-altin-toplu-atas-zincir-bileklik-tassiz-bileklik-31662-89-B.jpg" alt="Gold Zincir Bileklik" />
+            <span class="product-badge">Az Kaldı</span>
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleFavorite(this.closest('.product-card'))"><i class="bi bi-heart"></i></button>
+              <button class="action-btn wide" onclick="addToCart(this.closest('.product-card'))">Sepete Ekle</button>
+              <button class="action-btn"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-stars">★★★★★</div>
+            <p class="product-name">Gold Zincir Bileklik</p>
+            <div class="product-meta">
+              <span class="product-price">₺389</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal reveal-delay-3" data-cat="giyim indirim" data-id="p4">
+          <div class="product-img-wrap">
+            <img src="https://akn-ecrou.a-cdn.akinoncloud.com/products/2023/05/02/45987/be2efd87-78b7-4ae9-81a6-4c7cbbfcfc13_size1340x2000_cropTop.jpg" alt="Crop Tül Bluz" />
+            <span class="product-badge" style="background:var(--black)">%20</span>
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleFavorite(this.closest('.product-card'))"><i class="bi bi-heart"></i></button>
+              <button class="action-btn wide" onclick="addToCart(this.closest('.product-card'))">Sepete Ekle</button>
+              <button class="action-btn"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-stars">★★★★☆</div>
+            <p class="product-name">Crop Tül Bluz</p>
+            <div class="product-meta">
+              <div>
+                <span class="product-price-old">₺549</span>
+                <span class="product-price" style="color:var(--pink)">₺439</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal" data-cat="canta" data-id="p5">
+          <div class="product-img-wrap">
+            <img src="https://static.ticimax.cloud/52007/uploads/urunresimleri/buyuk/kadin-orgu-hasir-canta-yesil-d-08a1.png" alt="Rattan Hasır Çanta" />
+            <span class="product-badge">Yeni</span>
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleFavorite(this.closest('.product-card'))"><i class="bi bi-heart"></i></button>
+              <button class="action-btn wide" onclick="addToCart(this.closest('.product-card'))">Sepete Ekle</button>
+              <button class="action-btn"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-stars">★★★★★</div>
+            <p class="product-name">Rattan Hasır Çanta</p>
+            <div class="product-meta">
+              <span class="product-price">₺720</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal reveal-delay-1" data-cat="aksesuar indirim" data-id="p6">
+          <div class="product-img-wrap">
+            <img src="https://www.eyeconnection.com/Data/EditorFiles/Cat%20Eye%20G%C3%B6zl%C3%BCk%20001.jpg" alt="Güneş Gözlüğü" />
+            <span class="product-badge" style="background:var(--black)">%15</span>
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleFavorite(this.closest('.product-card'))"><i class="bi bi-heart"></i></button>
+              <button class="action-btn wide" onclick="addToCart(this.closest('.product-card'))">Sepete Ekle</button>
+              <button class="action-btn"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-stars">★★★★☆</div>
+            <p class="product-name">Güneş Gözlüğü Cat-Eye</p>
+            <div class="product-meta">
+              <div>
+                <span class="product-price-old">₺470</span>
+                <span class="product-price" style="color:var(--pink)">₺399</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal reveal-delay-2" data-cat="giyim" data-id="p7">
+          <div class="product-img-wrap">
+            <img src="https://static.ticimax.cloud/cdn-cgi/image/width=-,quality=85/48907/uploads/urunresimleri/buyuk/pileli-wide-leg-pantolon-d-949f.jpg" alt="Wide-Leg Pantolon" />
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleFavorite(this.closest('.product-card'))"><i class="bi bi-heart"></i></button>
+              <button class="action-btn wide" onclick="addToCart(this.closest('.product-card'))">Sepete Ekle</button>
+              <button class="action-btn"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-stars">★★★★★</div>
+            <p class="product-name">Wide-Leg Pantolon</p>
+            <div class="product-meta">
+              <span class="product-price">₺880</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal reveal-delay-3" data-cat="aksesuar" data-id="p8">
+          <div class="product-img-wrap">
+            <img src="https://cdn-longchamp.sm.mncdn.com/mnresize/850/-/content/images/thumbs/6a0e32e03e452b62ec55a504_french-bandana-sac-bandi.png" alt="İpek Saç Bandı" />
+            <span class="product-badge">Yeni</span>
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleFavorite(this.closest('.product-card'))"><i class="bi bi-heart"></i></button>
+              <button class="action-btn wide" onclick="addToCart(this.closest('.product-card'))">Sepete Ekle</button>
+              <button class="action-btn"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-stars">★★★★☆</div>
+            <p class="product-name">French Bandana Saç Bandı</p>
+            <div class="product-meta">
+              <span class="product-price">₺249</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- HAKKIMIZDA                                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="hakkimizda">
+    <div class="container-fluid px-4">
+      <div class="row align-items-center">
+        <div class="col-lg-5 reveal">
+          <div class="about-img-wrap">
+            <img src="https://i.pinimg.com/736x/bb/a6/99/bba69967d84e51b94b8d931e34ff1ad4.jpg" alt="Hakkımızda" />
+            <div class="about-stat">
+              <div class="stat-number">4K+</div>
+              <div class="stat-label">Mutlu Müşteri</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="about-text">
+            <p class="section-label reveal">Biz Kimiz?</p>
+            <h2 class="section-title reveal reveal-delay-1">Moda,<br>Fark Yaratır</h2>
+            <div class="divider reveal reveal-delay-2"></div>
+            <p class="about-body reveal reveal-delay-2">
+              Glow & Co., 2019'dan bu yana İstanbul'da ve erişilebilir moda deneyimi sunuyor.
+              Her parça özenle seçilmiş, her tasarım bir hikâye anlatıyor. Seri üretimden değil, karakterden yanayız.
+            </p>
+            <div class="about-feature reveal reveal-delay-2">
+              <div class="feature-icon"><i class="bi bi-recycle"></i></div>
+              <div>
+                <div class="feature-title">Sürdürülebilir Üretim</div>
+                <div class="feature-desc">Tüm kumaşlarımız etik kaynaklardan temin edilmektedir.</div>
+              </div>
+            </div>
+            <div class="about-feature reveal reveal-delay-3">
+              <div class="feature-icon"><i class="bi bi-truck"></i></div>
+              <div>
+                <div class="feature-title">Ücretsiz & Hızlı Teslimat</div>
+                <div class="feature-desc">500₺ üzeri alışverişlerde kapınıza kadar ücretsiz.</div>
+              </div>
+            </div>
+            <div class="about-feature reveal reveal-delay-4">
+              <div class="feature-icon"><i class="bi bi-arrow-counterclockwise"></i></div>
+              <div>
+                <div class="feature-title">30 Gün İade Garantisi</div>
+                <div class="feature-desc">Beğenmediğinizde soru sormadan iade ediyoruz.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- NEWSLETTER                                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="newsletter">
+    <div class="container-fluid px-4">
+      <div class="row align-items-center">
+        <div class="col-lg-6 reveal">
+          <p class="nl-title">Trendleri<br>Kaçırma</p>
+          <p class="nl-sub">Yeni koleksiyonlar ve özel kampanyalar için e-bültenimize abone ol.</p>
+          <div class="nl-form">
+            <input type="email" class="nl-input" id="nlEmail" placeholder="E-posta adresin" />
+            <button class="nl-btn" onclick="handleNewsletter()">Abone Ol</button>
+          </div>
+          <p class="nl-note">Spam yok, her zaman çıkabilirsin.</p>
+          <p class="nl-success" id="nlSuccess">
+            <i class="bi bi-check-circle-fill me-2"></i>Harika! Artık Glow & Co. üyesisin.
+          </p>
+        </div>
+        <div class="col-lg-6 text-end d-none d-lg-block reveal reveal-delay-2">
+          <p style="font-family:var(--display);font-size:8rem;line-height:1;color:rgba(255,255,255,0.12);letter-spacing:0.05em">
+            NEWS<br>LETTER
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- İLETİŞİM                                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="iletisim">
+    <div class="container-fluid px-4">
+      <div class="row">
+        <div class="col-lg-5 reveal">
+          <div class="contact-info">
+            <p class="section-label">Bize Ulaş</p>
+            <h2 class="section-title">Seninle<br>Konuşalım</h2>
+            <div class="divider"></div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+              <div>
+                <div class="contact-label">Adres</div>
+                <div class="contact-value">Zafer, Cami Sk. No:42, Bahçelievler / İstanbul</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+              <div>
+                <div class="contact-label">E-posta</div>
+                <div class="contact-value">glowandco@gmail.com</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+              <div>
+                <div class="contact-label">Telefon</div>
+                <div class="contact-value">+90 (212) 272 66 95</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="bi bi-clock"></i></div>
+              <div>
+                <div class="contact-label">Çalışma Saatleri</div>
+                <div class="contact-value">Hafta içi 10:00 – 20:00<br>Cumartesi 11:00 – 19:00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7 reveal reveal-delay-2">
+          <div class="form-row">
+            <div class="form-field">
+              <input type="text" class="form-input" id="fname" placeholder=" " />
+              <label class="form-label-float">Adın</label>
+            </div>
+            <div class="form-field">
+              <input type="email" class="form-input" id="femail" placeholder=" " />
+              <label class="form-label-float">E-posta</label>
+            </div>
+          </div>
+          <div class="form-field">
+            <input type="text" class="form-input" id="fsubject" placeholder=" " />
+            <label class="form-label-float">Konu</label>
+          </div>
+          <div class="form-field">
+            <textarea class="form-textarea" id="fmsg" rows="5" placeholder=" "></textarea>
+            <label class="form-label-float">Mesajın</label>
+          </div>
+          <button class="send-btn" onclick="handleContact()">
+            Mesaj Gönder <i class="bi bi-send"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- FOOTER                                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <footer>
+    <div class="container-fluid px-4">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-logo">Glow<span>&</span>Co.</div>
+          <p class="footer-tagline">Modern giyim & özgün aksesuar butiği.<br>İstanbul, 2019'dan beri.</p>
+          <div class="social-links">
+            <a class="social-btn" href="#"><i class="bi bi-instagram"></i></a>
+            <a class="social-btn" href="#"><i class="bi bi-tiktok"></i></a>
+            <a class="social-btn" href="#"><i class="bi bi-pinterest"></i></a>
+            <a class="social-btn" href="#"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-heading">Keşfet</p>
+          <ul class="footer-links">
+            <li><a href="#kategoriler">Kategoriler</a></li>
+            <li><a href="#urunler">Yeni Gelenler</a></li>
+            <li><a href="#">En Çok Satanlar</a></li>
+            <li><a href="#">İndirimli Ürünler</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-heading">Hesap</p>
+          <ul class="footer-links">
+            <li><a href="#">Giriş Yap</a></li>
+            <li><a href="#">Kayıt Ol</a></li>
+            <li><a href="#">Siparişlerim</a></li>
+            <li><a href="#">Favorilerim</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-heading">Yardım</p>
+          <ul class="footer-links">
+            <li><a href="#">Sıkça Sorulan</a></li>
+            <li><a href="#">İade & Değişim</a></li>
+            <li><a href="#">Kargo Takip</a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-heading">Yasal</p>
+          <ul class="footer-links">
+            <li><a href="#">Gizlilik Politikası</a></li>
+            <li><a href="#">Kullanım Koşulları</a></li>
+            <li><a href="#">KVKK</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Glow & Co. Tüm hakları saklıdır.</p>
+        <div class="footer-payments">
+          <span class="pay-tag">VISA</span>
+          <span class="pay-tag">MC</span>
+          <span class="pay-tag">AMEX</span>
+          <span class="pay-tag">İYZİCO</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Kendi scriptimiz -->
+  <script src="main.js"></script>
+</body>
+</html>
